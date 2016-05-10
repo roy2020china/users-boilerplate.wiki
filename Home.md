@@ -3,6 +3,7 @@ learning curve while developing users-boilerplate
 
 <ol>
 <li>login by {{> atForm}}</li>
+>
 ```
 //.meteor/packages
 #accounts-base
