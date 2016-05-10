@@ -7,10 +7,9 @@ learning curve while developing users-boilerplate
 #accounts-base
 #accounts-ui
 accounts-password
-
 useraccounts:bootstrap
 #useraccounts:iron-routing
-
 #alanning:roles
-twbs:bootstrap
+twbs:bootstrap                 
+
 ```
