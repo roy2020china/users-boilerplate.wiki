@@ -15,7 +15,7 @@ twbs:bootstrap
 ```
 
 ### 2.`event`, `instance`
-```
+>```
 // snippet 1
 Template.logout.events({
   'click .logout'(){
