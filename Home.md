@@ -1,8 +1,7 @@
 Welcome to the users-boilerplate wiki!
 learning curve while developing users-boilerplate
 
-<ol>
-<li>login by {{> atForm}}</li>
+### 1.login by {{> atForm}}
 >
 ```
 //.meteor/packages
@@ -15,7 +14,7 @@ useraccounts:bootstrap
 twbs:bootstrap                 
 ```
 
-<li>`event`, `instance`</li>
+### 2.`event`, `instance`
 ```
 // snippet 1
 Template.logout.events({
