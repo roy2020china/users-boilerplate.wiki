@@ -1,7 +1,7 @@
 Welcome to the users-boilerplate wiki!
 learning curve while developing users-boilerplate
 
-## 1.login by {{> atForm}}
+### 1.login by {{> atForm}}
 ```
 //.meteor/packages
 #accounts-base
