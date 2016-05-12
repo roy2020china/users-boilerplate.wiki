@@ -31,9 +31,18 @@ Template.logout.events({
 
 // snippet 1 == snippet 2
 ```
-<li></li>
+### 3.Examples:
 ```
-
+//Simple server-side validation.
+Accounts.onCreateUser(function(options,user){
+  if (options.password.length < 6 && options.password.length != 0) {
+    throw new Meteor.Error();
+  } else if (options.password.length == 0) {
+    throw new Meteor.Error();
+  } else {
+    user.password = options.password;
+  }
+});
 ```
 <li></li>
 ```
