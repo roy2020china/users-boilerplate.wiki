@@ -21,14 +21,12 @@ Template.logout.events({
     Meteor.logout();
   },
 });
-
 // snippet 2
 Template.logout.events({
   'click .logout'(event, instance){
     Meteor.logout();
   },
 });
-
 // snippet 1 == snippet 2
 ```
 ### 3.Examples:
