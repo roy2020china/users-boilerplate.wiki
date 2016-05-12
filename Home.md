@@ -42,9 +42,10 @@ Accounts.onCreateUser(function(options,user){
   }
 });
 ```
-<li></li>
+### 4. `console.log` errors
 ```
-
+//
+main.js:12Uncaught TypeError: Accounts.onCreateUser is not a function
 ```
 <li></li>
 ```
