@@ -136,3 +136,55 @@ I20160513-10:42:45.850(8)?   services: { password: { bcrypt: '$2a$10$Qu2SkLyg75M
 I20160513-10:42:45.851(8)?   emails: [ { address: 'test3@qq.com', verified: false } ] }
 I20160513-10:42:46.070(8)? eZDZhmbZRjcfHnmK5
 ```
+### 8. `user.user.xxxx`
+```
+// /server/main.js
+Accounts.onLogin(function(user){
+  console.log('--- onLogin ---');
+  console.log(user);
+  console.log('user.user._id: ', user.user._id);
+    console.log('user.user.createdAt:', user.user.createdAt);
+    console.log('user.user.username:', user.user.username);
+
+  var userNumber = Meteor.users.find().count();
+  console.log('userNumber = ', userNumber);
+
+  if (userNumber === 1) {
+    console.log('The first signup user is admin by default');
+    Roles.addUsersToRoles(user.user._id, ['admin']);
+  }
+
+  // Every user has role of 'user' by default
+  Roles.addUsersToRoles(user.user._id, ['user']);
+
+});
+//refresh, server restarted
+// terminal
+=> Meteor server restarted
+I20160513-13:21:31.114(8)? --- onLogin ---
+I20160513-13:21:31.123(8)? { type: 'resume',
+I20160513-13:21:31.124(8)?   allowed: true,
+I20160513-13:21:31.124(8)?   methodName: 'login',
+I20160513-13:21:31.125(8)?   methodArguments: [ { resume: 'NBo-xpzi8UWc7nTINji8IbhP3tGeMX0o5LEpqM_6qVb' } ],
+I20160513-13:21:31.125(8)?   user:
+I20160513-13:21:31.125(8)?    { _id: '4jGoqbkKs7EXzRHQk',
+I20160513-13:21:31.125(8)?      createdAt: Mon May 09 2016 18:12:13 GMT+0800 (China Standard Time),
+I20160513-13:21:31.135(8)?      services: { password: [Object], resume: [Object] },
+I20160513-13:21:31.135(8)?      username: 'test1',
+I20160513-13:21:31.135(8)?      emails: [ [Object] ],
+I20160513-13:21:31.136(8)?      roles: [ 'admin', 'user' ] },
+I20160513-13:21:31.136(8)?   connection:
+I20160513-13:21:31.137(8)?    { id: 'i9sb3mxgcw25yQCTL',
+I20160513-13:21:31.137(8)?      close: [Function: close],
+I20160513-13:21:31.137(8)?      onClose: [Function: onClose],
+I20160513-13:21:31.138(8)?      clientAddress: '127.0.0.1',
+I20160513-13:21:31.138(8)?      httpHeaders:
+I20160513-13:21:31.138(8)?       { 'x-forwarded-for': '127.0.0.1',
+I20160513-13:21:31.139(8)?         host: '127.0.0.1:4000',
+I20160513-13:21:31.139(8)?         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2691.0 Safari/537.36',
+I20160513-13:21:31.139(8)?         'accept-language': 'zh-CN,zh;q=0.8,en-US;q=0.6,en;q=0.4' } } }
+I20160513-13:21:31.212(8)? user.user._id:  4jGoqbkKs7EXzRHQk
+I20160513-13:21:31.212(8)? user.user.createdAt: Mon May 09 2016 18:12:13 GMT+0800 (China Standard Time)
+I20160513-13:21:31.213(8)? user.user.username: test1
+I20160513-13:21:31.213(8)? userNumber =  3
+```
