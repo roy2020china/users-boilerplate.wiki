@@ -66,7 +66,7 @@ Template.logout.events({
   },
 });
 ```
-### 6. `Accounts.onLogin`
+### 6. `Accounts.onLogin`|`user`
 ```
 // put `Accounts.onLogin` in /server/main.js NOT /client/main.js
 // check console.log at your terminal NOT your browser
