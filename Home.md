@@ -214,6 +214,16 @@ Object
 ``` 
 ### 8. 
 ```
-// { $inc : { fieldName: fieldValue } }  - fieldValue must be a number.
+// /server/main.js
+Meteor.users.update({_id: "ToNcnsEdZN5Ww82p3"}, { $inc: {roles: "admin1"} });
+console.log("Meteor.users.update, roles -admin1: ", Meteor.user("ToNcnsEdZN5Ww82p3").roles);
+// refresh, server restarted
 I20160513-20:37:31.917(8)? Exception in onLogin callback: MongoError: Cannot increment with non-numeric argument: {roles: "admin1"}
+// { $inc : { fieldName: fieldValue } }  - fieldValue must be a number.
+/////////////////
+// /server/main.js
+Meteor.users.update({_id: "ToNcnsEdZN5Ww82p3"}, { $addToSet: {roles: "admin1"} });
+console.log("Meteor.users.update, roles -admin1: ", Meteor.user("ToNcnsEdZN5Ww82p3").roles);
+// refresh, server restarted
+I20160513-20:42:20.291(8)? Exception in onLogin callback: MongoError: Cannot apply $addToSet to a non-array field. Field named 'roles' has a non-array type String in the document _id: "ToNcnsEdZN5Ww82p3"
 ```
