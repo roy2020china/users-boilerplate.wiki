@@ -145,18 +145,14 @@ Accounts.onLogin(function(user){
   console.log('user.user._id: ', user.user._id);
     console.log('user.user.createdAt:', user.user.createdAt);
     console.log('user.user.username:', user.user.username);
-
   var userNumber = Meteor.users.find().count();
   console.log('userNumber = ', userNumber);
-
   if (userNumber === 1) {
     console.log('The first signup user is admin by default');
     Roles.addUsersToRoles(user.user._id, ['admin']);
   }
-
   // Every user has role of 'user' by default
   Roles.addUsersToRoles(user.user._id, ['user']);
-
 });
 //refresh, server restarted
 // terminal
@@ -188,3 +184,31 @@ I20160513-13:21:31.212(8)? user.user.createdAt: Mon May 09 2016 18:12:13 GMT+080
 I20160513-13:21:31.213(8)? user.user.username: test1
 I20160513-13:21:31.213(8)? userNumber =  3
 ```
+后台，在代码的上下文中 使用`user.user.xxx` 与 在前台,浏览器，F12， console.log中使用 `Meteor.user().XXX`区别与联系
+```
+//后台 console.log(user.user.xxx);
+user:
+I20160513-13:21:31.125(8)?    { _id: '4jGoqbkKs7EXzRHQk',
+I20160513-13:21:31.125(8)?      createdAt: Mon May 09 2016 18:12:13 GMT+0800 (China Standard Time),
+I20160513-13:21:31.135(8)?      services: { password: [Object], resume: [Object] },
+I20160513-13:21:31.135(8)?      username: 'test1',
+I20160513-13:21:31.135(8)?      emails: [ [Object] ],
+I20160513-13:21:31.136(8)?      roles: [ 'admin', 'user' ] },
+//前台，浏览器,console.log(Meteor.user().xxx)
+Object {_id: "4jGoqbkKs7EXzRHQk", emails: Array[1], username: "test1", roles: Array[2]}
+_id
+:
+"4jGoqbkKs7EXzRHQk"
+emails
+:
+Array[1]
+roles
+:
+Array[2]
+username
+:
+"test1"
+__proto__
+:
+Object
+``` 
