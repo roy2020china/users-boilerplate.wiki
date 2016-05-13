@@ -70,7 +70,8 @@ Template.logout.events({
 ```
 // put `Accounts.onLogin` in /server/main.js NOT /client/main.js
 // check console.log at your terminal NOT your browser
-Accounts.onLogin(function(user){
+Accounts.onLogin(function(user){ ////ESMAScript 5 variant
+//Accounts.onLogin((user) => { //ESMAScript 6 variant
   console.log('--- onLogin ---');
   console.log(user);
   var userNumber = Meteor.users.find().count();
