@@ -47,8 +47,23 @@ Accounts.onCreateUser(function(options,user){
 //
 main.js:12Uncaught TypeError: Accounts.onCreateUser is not a function
 ```
-<li></li>
+### 5.
 ```
-
+// /client/main.js
+Accounts.createUser(function(options, user) {
+    var userNumber = Meteor.users.find({}).count();
+    console.log(useNumber);
+    if (!userNumber){
+      Meteor.call('userComment');
+      Roles.addUsersToRoles(Meteor.user._id, ['admin']);
+      }
+});
+//problem: the following code block will not run. Logout button does not work any more.
+Template.logout.events({
+  'click button' (event, instance){
+    Meteor.logout();
+    console.log('click logout');
+  },
+});
 ```
 </ol>
