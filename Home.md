@@ -82,6 +82,29 @@ Accounts.onLogin(function(user){
   // Every user has role of 'user' by default
   Roles.addUsersToRoles(user.user._id, ['user']);
 });
+//refresh
+// terminal window
+--- onLogin ---
+I20160513-10:36:07.929(8)? { type: 'password',
+I20160513-10:36:07.931(8)?   allowed: true,
+I20160513-10:36:07.931(8)?   methodName: 'login',
+I20160513-10:36:07.932(8)?   methodArguments: [ { user: [Object], password: [Object] } ],
+I20160513-10:36:07.932(8)?   user:
+I20160513-10:36:07.932(8)?    { _id: 'wzkPs3CWvnZ7H8Wsr',
+I20160513-10:36:07.933(8)?      createdAt: Tue May 10 2016 22:12:50 GMT+0800 (China Standard Time),
+I20160513-10:36:07.933(8)?      services: { password: [Object], resume: [Object] },
+I20160513-10:36:07.933(8)?      emails: [ [Object] ] },
+I20160513-10:36:07.933(8)?   connection:
+I20160513-10:36:07.933(8)?    { id: 'MRYjivMgjcsoPxS9x',
+I20160513-10:36:07.934(8)?      close: [Function: close],
+I20160513-10:36:07.934(8)?      onClose: [Function: onClose],
+I20160513-10:36:07.934(8)?      clientAddress: '127.0.0.1',
+I20160513-10:36:07.934(8)?      httpHeaders:
+I20160513-10:36:07.935(8)?       { 'x-forwarded-for': '127.0.0.1',
+I20160513-10:36:07.935(8)?         host: '127.0.0.1:3000',
+I20160513-10:36:07.936(8)?         'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2691.0 Safari/537.36',
+I20160513-10:36:07.936(8)?         'accept-language': 'zh-CN,zh;q=0.8,en-US;q=0.6,en;q=0.4' } } }
+I20160513-10:36:07.936(8)? userNumber =  2
 ```
 ### 7. `Accounts.onCreateUser`| `options`|`user`
 ```
