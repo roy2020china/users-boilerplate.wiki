@@ -212,3 +212,8 @@ __proto__
 :
 Object
 ``` 
+### 8. 
+```
+// { $inc : { fieldName: fieldValue } }  - fieldValue must be a number.
+I20160513-20:37:31.917(8)? Exception in onLogin callback: MongoError: Cannot increment with non-numeric argument: {roles: "admin1"}
+```
