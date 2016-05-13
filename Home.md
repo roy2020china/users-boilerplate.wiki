@@ -66,4 +66,24 @@ Template.logout.events({
   },
 });
 ```
-</ol>
+### 6. 
+```
+// put `Accounts.onLogin` in /server/main.js NOT /client/main.js
+// check console.log at your terminal NOT your browser
+Accounts.onLogin(function(user){
+  console.log('--- onLogin ---');
+  console.log(user);
+
+  var userNumber = Meteor.users.find().count();
+  console.log('userNumber = ', userNumber);
+
+  if (userNumber === 1) {
+    console.log('The first signup user is admin by default');
+    Roles.addUsersToRoles(user.user._id, ['admin']);
+  }
+
+  // Every user has role of 'user' by default
+  Roles.addUsersToRoles(user.user._id, ['user']);
+
+});
+```
