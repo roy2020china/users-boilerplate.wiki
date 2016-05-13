@@ -66,7 +66,7 @@ Template.logout.events({
   },
 });
 ```
-### 6. 
+### 6. `Accounts.onLogin`
 ```
 // put `Accounts.onLogin` in /server/main.js NOT /client/main.js
 // check console.log at your terminal NOT your browser
@@ -82,4 +82,33 @@ Accounts.onLogin(function(user){
   // Every user has role of 'user' by default
   Roles.addUsersToRoles(user.user._id, ['user']);
 });
+```
+### 7. `Accounts.onCreateUser`| `options`|`user`
+```
+// /server/main.js
+Accounts.onCreateUser((options, user) => {
+  console.log('--- onCreateUser ---');
+  console.log(options);
+  console.log(user);
+  console.log(user._id);
+  // return user;
+    var userNumber = Meteor.users.find({}).count();
+    console.log(useNumber);
+    if (!userNumber){
+      Meteor.call('userComment');
+      Roles.addUsersToRoles(Meteor.user._id, ['admin']);
+      }
+});
+// refresh
+// terminal window
+--- onCreateUser ---
+I20160513-10:42:45.848(8)? { email: 'test3@qq.com',
+I20160513-10:42:45.849(8)?   password:
+I20160513-10:42:45.849(8)?    { digest: 'ef456c09e16baab42dc32d5952dbde9fdd86d6343af5d9e46f09628116597546',
+I20160513-10:42:45.850(8)?      algorithm: 'sha-256' } }
+I20160513-10:42:45.850(8)? { createdAt: Fri May 13 2016 10:42:45 GMT+0800 (China Standard Time),
+I20160513-10:42:45.850(8)?   _id: 'eZDZhmbZRjcfHnmK5',
+I20160513-10:42:45.850(8)?   services: { password: { bcrypt: '$2a$10$Qu2SkLyg75MuRMZWr/0PQO6JPUfe8CUCryMa9MGyXsBXiG.M7Qo7S' } },
+I20160513-10:42:45.851(8)?   emails: [ { address: 'test3@qq.com', verified: false } ] }
+I20160513-10:42:46.070(8)? eZDZhmbZRjcfHnmK5
 ```
